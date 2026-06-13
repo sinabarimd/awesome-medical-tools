@@ -41,26 +41,37 @@ if [ -n "$HEX_MATCHES" ]; then
   FOUND=1
 fi
 
-# Check for url-safe base64-ish secret blobs (36+ chars, [A-Za-z0-9_]).
+# Check for url-safe base64-ish secret blobs (40+ chars, [A-Za-z0-9_]).
 # Char class excludes '-', '/', '+' so UUIDs (8-4-4-4-12), file paths, and
 # kebab-case names don't trigger — only long unbroken token-shaped runs.
-# 36-char threshold skips CamelCase schema.org class names (~32 chars max
-# in practice) while still catching real secrets (n8n JWTs >200, AWS / HF
-# / OpenAI keys 40+, the Voice Hub key 43).
+# 40-char threshold (raised from 36) skips long CamelCase identifiers such
+# as `DicomRTStructureContourOverlayBuilder` (37 chars) while still catching
+# real secrets (n8n JWTs >200, AWS / HF / OpenAI keys 40+, GitHub PATs 40+).
+#
+# Scan only files git would actually push (tracked + untracked, minus
+# gitignored). This prevents local-only intermediates like
+# data/candidates_raw.json from raising false alarms about user-content
+# fields that the file contains.
+#
 # Line-mode grep (no -o) so context-based filters (URL/CDN/SRI) can match
 # on surrounding text, not just the secret-shaped substring.
 # Allowlist via the in-line marker "# SAFE-B64" or via the URL/CDN filters.
-B64_MATCHES=$(grep -rnE '[A-Za-z0-9_]{36,}' --include='*.json' --include='*.js' --include='*.py' --include='*.html' --include='*.yaml' --include='*.yml' --include='*.sh' . 2>/dev/null \
-  | grep -v '.git/' \
-  | grep -v 'YOUR_' \
-  | grep -v 'integrity=' \
-  | grep -vE 'sha(256|384|512)-' \
-  | grep -v 'data:image' \
-  | grep -v 'data:font' \
-  | grep -v 'lh3.googleusercontent.com' \
-  | grep -v 'aida-public' \
-  | grep -v '# SAFE-B64' \
-  | cut -c1-240)
+SCAN_FILES=$(git ls-files --cached --others --exclude-standard 2>/dev/null \
+  | grep -E '\.(json|js|py|html|yaml|yml|sh)$')
+if [ -n "$SCAN_FILES" ]; then
+  B64_MATCHES=$(echo "$SCAN_FILES" | xargs grep -nE '[A-Za-z0-9_]{40,}' 2>/dev/null \
+    | grep -v 'YOUR_' \
+    | grep -v 'integrity=' \
+    | grep -vE 'sha(256|384|512)-' \
+    | grep -v 'data:image' \
+    | grep -v 'data:font' \
+    | grep -v 'lh3.googleusercontent.com' \
+    | grep -v 'aida-public' \
+    | grep -v '# SAFE-B64' \
+    | cut -c1-240)
+else
+  B64_MATCHES=""
+fi
 if [ -n "$B64_MATCHES" ]; then
   echo "WARNING: Found high-entropy base64-like strings (possible secrets):"
   echo "$B64_MATCHES"
