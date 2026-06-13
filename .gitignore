@@ -1,0 +1,39 @@
+# Defense in depth — primary control is PUBLISH_MANIFEST.md.
+
+# Secrets / local config
+.env
+.env.local
+*-config.js
+*credentials*
+*-token
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+build/
+
+# Local harness intermediates (regenerable, large)
+data/candidates_raw.json
+data/candidates_verified.json
+data/_pinned_readmes_cache/
+data/_npi_cache/
+data/_orcid_cache/
+
+# Logs
+*.log
+logs/
+
+# Handoff / planning / drafts (these belong in the parent project, not here)
+*_DRAFT.*
+*handoff*
+spec_*.md
+pending_actions.md
+CLAUDE.md
+.claude/

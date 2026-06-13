@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awesome Medical Tools, curated by Dr. Sina Bari, MD</title>
+  <meta name="description" content="A curated catalog of medical tools built by verified physicians and physicians-in-training. Filterable by specialty, application type, and training stage.">
+  <meta name="theme-color" content="#F2EDE3">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="masthead" role="banner">
+    <div class="masthead-rule masthead-rule--top"></div>
+
+    <div class="masthead-inner">
+      <div class="dateline">
+        <span class="dateline-issue">Vol. I &nbsp;·&nbsp; No. 1</span>
+        <span class="dateline-date" id="dateline-date">Updated —</span>
+      </div>
+
+      <h1 class="title">Awesome Medical Tools</h1>
+
+      <p class="tagline">
+        Tools for clinical work, built by clinicians. Every entry verified to a physician
+        or physician-in-training (MD or DO).
+      </p>
+
+      <div class="byline">
+        Curated by
+        <a href="https://sinabarimd.com" class="byline-link">Sina Bari, MD</a>,
+        Stanford-trained surgeon and Healthcare AI VP.
+      </div>
+    </div>
+
+    <div class="masthead-counts" id="masthead-counts">
+      <span class="count-cell"><span class="count-num">—</span><span class="count-lbl">Tools</span></span>
+      <span class="count-cell"><span class="count-num">—</span><span class="count-lbl">Authors</span></span>
+      <span class="count-cell"><span class="count-num">—</span><span class="count-lbl">Specialties</span></span>
+      <span class="count-cell"><span class="count-num">—</span><span class="count-lbl">Categories</span></span>
+    </div>
+
+    <div class="masthead-rule masthead-rule--bottom"></div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="filters" aria-label="Filter and sort">
+
+      <div class="filter-section">
+        <label class="filter-label" for="search">Search</label>
+        <input id="search" type="search" class="text-input" placeholder="Repo, author, description…" autocomplete="off">
+      </div>
+
+      <div class="filter-section">
+        <label class="filter-label" for="sort">Sort by</label>
+        <select id="sort" class="select-input">
+          <option value="stars">Most starred</option>
+          <option value="recent">Recently active</option>
+          <option value="alpha">Alphabetical</option>
+          <option value="author">By author</option>
+        </select>
+      </div>
+
+      <div class="filter-section">
+        <label class="filter-label" for="min-stars">Minimum stars</label>
+        <select id="min-stars" class="select-input">
+          <option value="0">Any</option>
+          <option value="1">1 or more</option>
+          <option value="10">10 or more</option>
+          <option value="50">50 or more</option>
+          <option value="100">100 or more</option>
+          <option value="500">500 or more</option>
+        </select>
+      </div>
+
+      <details class="filter-group" open>
+        <summary>
+          <span class="filter-label">Specialty</span>
+          <span class="filter-summary-meta" id="specialty-meta"></span>
+        </summary>
+        <div id="specialty-filters" class="checkbox-list"></div>
+      </details>
+
+      <details class="filter-group">
+        <summary>
+          <span class="filter-label">Application type</span>
+          <span class="filter-summary-meta" id="tag-meta"></span>
+        </summary>
+        <div id="tag-filters" class="checkbox-list"></div>
+      </details>
+
+      <details class="filter-group">
+        <summary>
+          <span class="filter-label">Training stage</span>
+          <span class="filter-summary-meta" id="stage-meta"></span>
+        </summary>
+        <div id="stage-filters" class="checkbox-list"></div>
+      </details>
+
+      <button id="clear-filters" class="clear-button" type="button">Clear all filters</button>
+
+    </aside>
+
+    <main class="results" id="results">
+
+      <div class="results-bar">
+        <div class="status-line" id="status-line">Loading entries…</div>
+        <div class="active-pills" id="active-pills" aria-live="polite"></div>
+      </div>
+
+      <ol class="entries" id="entries-list" aria-live="polite"></ol>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-title">Nothing in the catalog matches those filters.</p>
+        <p class="empty-sub">Loosen the constraints, or clear them entirely.</p>
+        <button class="empty-button" type="button" id="clear-from-empty">Clear filters</button>
+      </div>
+
+      <div class="local-warning" id="local-warning" hidden>
+        <p>Could not load <code>entries.json</code>. If you are previewing this file directly from disk, run a local server first:</p>
+        <pre><code>cd docs &amp;&amp; python3 -m http.server 8000</code></pre>
+        <p>Then open <code>http://localhost:8000</code>.</p>
+      </div>
+
+    </main>
+
+  </div>
+
+  <footer class="colophon" role="contentinfo">
+    <div class="masthead-rule"></div>
+    <div class="colophon-inner">
+      <p>
+        Maintained by <a href="https://sinabarimd.com">Sina Bari, MD</a>. Curation refreshed
+        monthly through a discovery, verification, and categorization pipeline. The full
+        list, contribution policy, and removal procedure live in the
+        <a href="https://github.com/sinabarimd/awesome-medical-tools">source repository</a>.
+      </p>
+      <p class="colophon-fine">
+        To suggest an addition or request removal, open a pull request, or send a note to
+        <a href="mailto:awesome-medical-tools@sinabarimd.com">awesome-medical-tools@sinabarimd.com</a>.
+        Inclusion is based on self-declared credentials. Provenance for every entry is shown
+        below its description.
+      </p>
+      <p class="colophon-badge">
+        <a href="https://awesome.re" aria-label="Listed on Awesome">
+          <img src="https://awesome.re/badge.svg" alt="Awesome">
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
