@@ -7873,5 +7873,21 @@
     "one_line_description": "Android app that uses on-device AI to extract MRI measurements and classify prostate volume for benign prostatic hyperplasia severity assessment.",
     "evidence_quote": "Android app that calculates prostate volume from MRI images using on-device AI OCR. Designed to assist clinicians in assessing benign prostatic hyperplasia (BPH) severity.",
     "categorized_at": "2026-06-13T21:37:28+00:00"
+  },
+  {
+    "repo": "jjingofarouk/opicalc-mcp",
+    "author_github": "jjingofarouk",
+    "author_display_name": "Farouk Jjingo, MD",
+    "credential_evidence_quote": "Reviewed by Farouk Jjingo, MD",
+    "credential_evidence_url": "https://www.opicalc.com/guidelines/puerperal-sepsis",
+    "clinical_domains": [
+      "Cross-specialty"
+    ],
+    "cross_cutting": [
+      "AI / ML",
+      "Clinical decision support"
+    ],
+    "one_line_description": "MCP server connecting AI tools to OpiCalc structured drug data, interaction checks and supported clinical calculators.",
+    "specialty": "general medicine"
   }
 ]
